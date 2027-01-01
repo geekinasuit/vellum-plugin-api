@@ -22,9 +22,14 @@ show its link as plain text) and `WorksList.more` (where the rest of a section i
    absent.
 2. A new field is added with a default, last in its constructor; the constructor before it is kept, hidden, so a
    plugin built against an earlier version still links. Data a newer peer has before there is a field for it travels
-   in `Extras`.
-3. An interface member added later has a default body, compiled as a Java default method: the contract is built with
-   `-Xjvm-default=all`, so a plugin class built before the member still runs.
+   in `Extras`. So the classes that can grow are plain classes, not data classes, whose generated `copy` and
+   `componentN` would change with each new field. The exception is an identity whose fields never grow (`WorkId`, the
+   `Address` kinds): those stay data classes.
+3. An interface member added later has a default body, compiled as a Java default method, so a plugin class built
+   before the member still runs. Build the contract with Java default methods for interfaces
+   (`-jvm-default=no-compatibility`, or `-Xjvm-default=all` before Kotlin 2.2).
+
+The contract needs Kotlin 1.9 or later (it uses `data object`).
 
 ## The terms
 

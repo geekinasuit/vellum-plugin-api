@@ -1,9 +1,9 @@
 package com.geekinasuit.vellum.plugin
 
 /**
- * What a source says about itself: the contract's part of the descriptor. Delivery form and host policy are not here: the host derives them, so a plugin can't change them by updating itself. The one
- * exception is a limit the source's terms set on what the host fetches ([loadsAhead]): it can only make the host fetch
- * less.
+ * What a source says about itself: the contract's part of the descriptor. Delivery form and host policy are not here:
+ * the host derives them, so a plugin can't change them by updating itself. The one exception is a limit the source's
+ * terms set on what the host fetches ([loadsAhead]): it can only make the host fetch less.
  *
  * Not a data class: [hosts] is copied in, so a caller can't change the checked set afterwards.
  *
@@ -189,7 +189,7 @@ class SectionTarget(
         fallback?.let { requireSelector(it, "section fallback") }
         textHas?.let {
             // Not only spaces as the host's script folds them (U+FEFF among them): that would contain any label.
-            require(it.any { ch -> !ch.isWhitespace() && ch != '﻿' }) { "textHas must have text, not only spaces" }
+            require(it.any { ch -> !ch.isWhitespace() && ch != '\uFEFF' }) { "textHas must have text, not only spaces" }
             requireOneSpelling(it, "textHas")
             require(it.encodeToByteArray().size <= ReadyWhen.MAX_TEXT_BYTES) { "textHas is at most ${ReadyWhen.MAX_TEXT_BYTES} bytes of UTF-8" }
         }

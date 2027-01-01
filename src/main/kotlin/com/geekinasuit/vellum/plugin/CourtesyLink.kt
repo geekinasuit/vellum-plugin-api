@@ -20,10 +20,10 @@ class CourtesyLink(val label: String, val url: String) {
         requireOneSpelling(label, "a courtesy link's label")
         // No invisible or reordering characters (bidi overrides, zero-width spaces, soft hyphens): the label is what the
         // user reads before tapping. The zero-width joiner stays, for emoji sequences.
-        require(label.none { Character.getType(it) == Character.FORMAT.toInt() && it != '‍' }) {
+        require(label.none { Character.getType(it) == Character.FORMAT.toInt() && it != '\u200D' }) {
             "a courtesy link's label must not contain format characters"
         }
-        require(label.any { !it.isWhitespace() && it != '‍' }) { "a courtesy link's label must have visible text" }
+        require(label.any { !it.isWhitespace() && it != '\u200D' }) { "a courtesy link's label must have visible text" }
         require(label.encodeToByteArray().size <= MAX_LABEL_BYTES) { "a courtesy link's label is at most $MAX_LABEL_BYTES bytes of UTF-8" }
         require(url.encodeToByteArray().size <= MAX_URL_BYTES) { "a courtesy link's url is at most $MAX_URL_BYTES bytes of UTF-8" }
         require(isOpenable(url)) { "a courtesy link is an https URL with a host and no user info" }
