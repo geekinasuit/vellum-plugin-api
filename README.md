@@ -31,6 +31,23 @@ show its link as plain text) and `WorksList.more` (where the rest of a section i
 
 The contract needs Kotlin 1.9 or later (it uses `data object`).
 
+## Platforms
+
+The contract targets the JVM today, since plugins are Android apps. A few checks call the Java library at run time.
+Each has a planned replacement for Kotlin Multiplatform: an `expect` declaration whose JVM `actual` keeps today's
+behaviour, or a common Kotlin equivalent.
+
+- URL parsing (`java.net.URI`): the checks on request and link URLs, and the host-only `toString` of `Address.OnSite`
+  and `CourtesyLink`. Replacement: a small common parser for scheme, host and user info.
+- The Unicode NFC check (`java.text.Normalizer`) on source and series names. Replacement: `expect`/`actual`.
+- SHA-256 (`java.security.MessageDigest`) in `SourceIds.hashed`. Replacement: a common SHA-256.
+- The character category check (`Character.getType`) on courtesy link labels. Replacement: the common `Char.category`.
+- Read-only copies (`java.util.Collections.unmodifiable*`), which stop Java callers from changing a checked list.
+  Replacement: a plain copy off the JVM.
+
+The hidden constructors (growth rule 2) exist for JVM binary compatibility. Other targets start from the current
+constructors.
+
 ## The terms
 
 - `VellumPlugin`, `ContentSource`, `ApiVersionRange`: the installed unit and its sources.
